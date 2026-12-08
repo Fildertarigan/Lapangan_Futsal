@@ -1,0 +1,240 @@
+
+:root {
+  --bg: #061510;
+  --surface: #0d241a;
+  --surface-2: #123223;
+  --line: #1c4631;
+  --accent: #22c55e;
+  --accent-2: #16a34a;
+  --accent-soft: #4ade80;
+  --text: #e8f5ec;
+  --muted: #8db5a0;
+}
+
+[data-bs-theme="dark"] {
+  --bs-body-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
+  --bs-border-color: var(--line);
+  --bs-secondary-color: var(--muted);
+  --bs-link-color: var(--accent-soft);
+  --bs-link-hover-color: #86efac;
+  --bs-success: var(--accent);
+  --bs-success-rgb: 34, 197, 94;
+}
+
+body { background: var(--bg); }
+
+/* ---------- Navbar ---------- */
+.navbar-futsal {
+  background: rgba(6, 21, 16, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.navbar-futsal .navbar-brand { color: var(--text); letter-spacing: .2px; }
+.navbar-futsal .navbar-brand i { color: var(--accent); }
+.navbar-futsal .nav-link { color: var(--muted); font-weight: 500; }
+.navbar-futsal .nav-link:hover,
+.navbar-futsal .nav-link.active { color: var(--accent-soft); }
+.navbar-futsal .navbar-text { color: var(--muted); }
+
+/* ---------- Tombol ---------- */
+.btn-success {
+  --bs-btn-color: #fff; --bs-btn-bg: var(--accent-2); --bs-btn-border-color: var(--accent-2);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #15803d; --bs-btn-hover-border-color: #15803d;
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: #166534; --bs-btn-active-border-color: #166534;
+  --bs-btn-disabled-bg: var(--accent-2); --bs-btn-disabled-border-color: var(--accent-2);
+  font-weight: 600;
+}
+.btn-outline-success {
+  --bs-btn-color: var(--accent-soft); --bs-btn-border-color: var(--accent-2);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--accent-2); --bs-btn-hover-border-color: var(--accent-2);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--accent-2); --bs-btn-active-border-color: var(--accent-2);
+}
+.btn-check:checked + .btn-outline-success { color: #fff; background: var(--accent-2); }
+.btn-outline-light { --bs-btn-border-color: var(--line); --bs-btn-color: var(--text); }
+
+/* ---------- Kartu, tabel, form ---------- */
+.card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-color: var(--line);
+  --bs-card-cap-bg: var(--surface-2);
+  --bs-card-color: var(--text);
+}
+.bg-white { background-color: var(--surface-2) !important; }
+.card-header, .card-footer { border-color: var(--line); }
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--line);
+  --bs-table-hover-bg: rgba(34, 197, 94, .07);
+  --bs-table-hover-color: var(--text);
+}
+.table-light {
+  --bs-table-bg: var(--surface-2);
+  --bs-table-color: var(--accent-soft);
+  --bs-table-border-color: var(--line);
+}
+
+.form-control, .form-select {
+  background-color: var(--surface-2);
+  border-color: var(--line);
+  color: var(--text);
+}
+.form-control:focus, .form-select:focus {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem rgba(34, 197, 94, .2);
+}
+.form-control::placeholder { color: #5f8672; }
+.form-control[type="file"]::file-selector-button { background: var(--surface); color: var(--text); border-color: var(--line); }
+
+.list-group { --bs-list-group-bg: transparent; --bs-list-group-border-color: var(--line); --bs-list-group-color: var(--text); }
+.badge-jenis { background: rgba(34, 197, 94, .15); color: var(--accent-soft); border: 1px solid rgba(34, 197, 94, .35); font-weight: 600; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background:
+    radial-gradient(900px 340px at 85% -10%, rgba(34, 197, 94, .28), transparent 65%),
+    repeating-radial-gradient(circle at 12% 130%, transparent 0 26px, rgba(255, 255, 255, .04) 27px 28px),
+    linear-gradient(135deg, #0b3d25 0%, #07271a 55%, #04170f 100%);
+  padding: 4.5rem 0 7rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.hero h1 {
+  font-weight: 800; font-style: italic; text-transform: uppercase;
+  letter-spacing: .5px; font-size: clamp(1.8rem, 4.5vw, 3rem);
+}
+.hero p { color: #b8d9c6; max-width: 640px; margin: .75rem auto 0; }
+
+.search-card {
+  position: relative; z-index: 2;
+  margin-top: -3.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+.search-card .form-control, .search-card .form-select { height: 3rem; }
+.search-card .input-group-text { background: var(--surface-2); border-color: var(--line); color: var(--accent-soft); }
+
+/* ---------- Kartu lapangan ---------- */
+.lap-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+  height: 100%;
+  display: flex; flex-direction: column;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.lap-card:hover { transform: translateY(-4px); border-color: var(--accent-2); box-shadow: 0 14px 30px rgba(0, 0, 0, .5); }
+.lap-media { position: relative; }
+.lap-foto { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--surface-2); }
+.lap-foto-kosong {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem;
+  color: #4f7a63; font-size: .85rem;
+  background: linear-gradient(135deg, #0f3322, #0a2218);
+}
+.lap-foto-kosong i { font-size: 2.2rem; }
+.lap-media .badge-jenis { position: absolute; top: .75rem; left: .75rem; backdrop-filter: blur(4px); background: rgba(6, 21, 16, .75); }
+.lap-body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; flex: 1; }
+.lap-body h5 { font-weight: 700; margin-bottom: .35rem; }
+.lap-desk {
+  color: var(--muted); font-size: .9rem; margin-bottom: .9rem;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.lap-harga { margin-top: auto; margin-bottom: .75rem; }
+.lap-harga small { color: var(--muted); }
+.lap-harga strong { color: var(--accent-soft); font-size: 1.25rem; }
+
+/* ---------- Dashboard ---------- */
+.stat-card {
+  background: linear-gradient(145deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  color: var(--text);
+}
+.stat-card.info { border-left-color: #38bdf8; }
+.stat-card.warn { border-left-color: #f59e0b; }
+.stat-card.rev  { border-left-color: #a3e635; }
+.stat-card .small { color: var(--muted); }
+
+/* ---------- Admin: thumbnail & preview ---------- */
+.lap-thumb { width: 72px; height: 50px; object-fit: cover; border-radius: .5rem; border: 1px solid var(--line); }
+.lap-thumb.lap-foto-kosong { width: 72px; height: 50px; aspect-ratio: auto; flex-direction: row; }
+.lap-thumb.lap-foto-kosong span { display: none; }
+.lap-thumb.lap-foto-kosong i { font-size: 1.2rem; }
+.foto-preview { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .6rem; border: 1px solid var(--line); }
+
+/* ---------- Footer ---------- */
+.footer-futsal { background: #04100b; border-top: 1px solid var(--line); color: var(--muted); }
+.footer-futsal i { color: var(--accent); }
+
+/* ---------- Grafik kunjungan & indikator online ---------- */
+.chart14 { display: flex; align-items: stretch; gap: .35rem; height: 170px; }
+.chart14 .col-hari { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.chart14 .bars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+.chart14 .bar { width: 42%; max-width: 14px; min-height: 2px; border-radius: 3px 3px 0 0; }
+.chart14 .lbl { text-align: center; font-size: .68rem; color: var(--muted); margin-top: .3rem; }
+.bar-v { background: var(--accent); }
+.bar-u { background: #38bdf8; }
+.legend-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; vertical-align: middle; margin-right: .2rem; }
+.dot-online { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(34,197,94,.7); animation: denyut 1.8s infinite; margin-right: .3rem; }
+@keyframes denyut { 70% { box-shadow: 0 0 0 .5rem rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+
+/* ---------- Filter status (admin booking) ---------- */
+.filter-pills { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+/* =====================================================
+   RESPONSIF
+   ===================================================== */
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+
+/* Tablet ke bawah */
+@media (max-width: 991.98px) {
+  .navbar-futsal .navbar-collapse { padding: .75rem 0; }
+  .navbar-futsal .navbar-text { display: block; margin: .5rem 0; }
+  .navbar-futsal .btn { margin-top: .25rem; }
+}
+
+/* HP */
+@media (max-width: 575.98px) {
+  main.container { padding-left: 1rem; padding-right: 1rem; }
+  .hero { padding: 2.75rem 0 5rem; }
+  .hero p { font-size: .95rem; }
+  .search-card { margin-top: -2.5rem; padding: 1rem; border-radius: .85rem; }
+  .lap-body { padding: .9rem; }
+  h4 { font-size: 1.2rem; }
+  .fs-2 { font-size: 1.6rem !important; }
+  .chart14 { height: 140px; gap: .2rem; }
+  .chart14 .lbl { font-size: .6rem; }
+  .card-body { padding: 1rem; }
+  .btn-group-sm > .btn, .btn-sm { padding: .3rem .6rem; }
+
+  /* Tabel berubah jadi kartu per baris */
+  .tabel-stack thead { display: none; }
+  .tabel-stack, .tabel-stack tbody, .tabel-stack tr, .tabel-stack td { display: block; width: 100%; }
+  .tabel-stack tr { padding: .6rem .9rem; border-bottom: 1px solid var(--line); }
+  .tabel-stack tbody tr:last-child { border-bottom: 0; }
+  .tabel-stack td {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: .3rem 0 !important; border: 0 !important; text-align: right;
+    background: transparent !important; box-shadow: none !important;
+  }
+  .tabel-stack td::before {
+    content: attr(data-label); flex-shrink: 0; text-align: left;
+    color: var(--muted); font-size: .78rem; font-weight: 600;
+  }
+  .tabel-stack td[data-label=""] { justify-content: flex-end; }
+  .tabel-stack td[data-label=""]::before { display: none; }
+  .tabel-stack td[colspan] { justify-content: center; }
+  .tabel-stack td[colspan]::before { display: none; }
+  .tabel-stack td.text-nowrap { white-space: normal !important; }
+  .tabel-stack td .isi { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  .tabel-stack td .isi form { display: inline-block; }
+}
